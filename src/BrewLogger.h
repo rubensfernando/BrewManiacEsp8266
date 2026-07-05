@@ -267,7 +267,10 @@ public:
 	}
 
 
-private:
+// `protected` (rather than `private`) so a test-only subclass can drive the
+// log encode/decode logic directly with synthetic buffers -- see
+// test/test_brewlogger. No new public API is introduced.
+protected:
 	uint8_t _sensorNumber;
 	size_t  _tempLogPeriod;
 	size_t _starttime;
@@ -404,7 +407,7 @@ private:
 	#if SpargeHeaterSupport == true
 		bool   _resume_sparge = false;
 	#endif
-	
+
 	void initProcessingResume(void)
 	{
 		_tempCount=0;

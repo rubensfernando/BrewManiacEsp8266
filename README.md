@@ -30,6 +30,24 @@ Flash layout and File system are changed in 0.4.9. All data and setting will be 
 The major change in 0.4.9 is adapting of LitteFS, whihch is quiet new to ESP8266/Arduino framework. Although the performance is better,
 the stability is in doubt. Please be aware.
 
+## Testing
+
+### Unit tests (no board needed)
+Host-side tests for hardware-independent logic (`mystrlib.h`, `ps.h`/`ps.cpp`, `automation.cpp`, `BrewLogger.h`):
+```
+pip install platformio
+pio test -e native
+```
+
+### Integration tests (against a real board)
+Drives a live board over its REST/WebSocket protocol (button presses, settings, status). Flash it with `-DFakeHeating=true` first (e.g. the `esp8266-dev`/`esp32-dev` envs) so temperature/heater physics are simulated instead of needing real water and a real heating element:
+```
+cd extra/test
+pip install -r requirements.txt
+python3 run_regressions.py --host <board-ip-or-bm.local>
+```
+Use `--only <name1,name2>` to run a subset, and `--interactive` to allow scenarios that prompt for a manual step (e.g. power-cycling the board). See the docstring at the top of `extra/test/run_regressions.py` for what each scenario covers.
+
 ## Update History
  * 0.5.3
    * Two-point temperature calibration option

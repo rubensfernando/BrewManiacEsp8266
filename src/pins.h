@@ -37,6 +37,10 @@
 #define SpargeHeatControlPin NODEMCU_PIN_D8
 #define SecondaryHeatControlPin NODEMCU_PIN_D8
 
+#if SpargeHeaterSupport == true && SecondaryHeaterSupport == true
+#error "SpargeHeaterSupportEnabled and SecondaryHeaterSupportEnabled can't both be on for the ESP8266 build: SpargeHeatControlPin and SecondaryHeatControlPin both alias NODEMCU_PIN_D8."
+#endif
+
 // the following pin are group into Output & Input
 // Input is for button, while output is for heater,pump, and buzzer.
 
